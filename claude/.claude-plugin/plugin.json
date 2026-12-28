@@ -1,6 +1,6 @@
 {
   "name": "agentfolio",
-  "displayName": "Agentfolio",
+  "displayName": "agentfolio",
   "version": "1.0.0",
   "description": "Keep a reading list with Claude in Folio, your private library for documents and links: save articles, choose what to read next, and keep what you learned.",
   "author": {
