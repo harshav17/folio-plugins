@@ -1,6 +1,6 @@
 # Agentfolio
 
-Agentfolio is the Claude plugin for Folio. [Folio](https://folio.v17.in) is a private library for the documents and links you want to keep. It connects Claude to your library and teaches it to run a reading list with you:
+Agentfolio is the Claude plugin for Folio. [Folio](https://folio.v17.in) is a private library for the documents and links you want to keep. The plugin connects Claude to your library and teaches it to run a reading list with you:
 
 - **Save something to read.** Give Claude a link and it goes into Folio, marked unread. Claude does not open the page to save it.
 - **Choose what to read next.** Claude suggests one to three saved items that fit the time you have and what you are interested in.
