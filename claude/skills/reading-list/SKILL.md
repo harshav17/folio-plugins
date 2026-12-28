@@ -22,10 +22,10 @@ personal priority, notes and interests in state, not shared resource metadata.
 ## Pick something
 Page `find_resources(namespace="reading.v1",match={status:"unread"})` and
 the analogous revisit query until `next` is empty. Retain revisits due on
-or before the user's local date. Prefer items within their time budget and
-matching their stated interests; break ties by priority then oldest saved.
-`policy.py` provides deterministic validation and ranking without a provider,
-schedule or network call. Offer one to three **original** URLs (or an existing
+or before the user's local date, and skip entries whose state breaks the
+contract below. With a time budget, rank items that fit first, items of unknown
+length second and longer ones last. Then rank by most matches with the user's
+stated interests, higher priority, and oldest saved. Offer one to three **original** URLs (or an existing
 authorized document), each with a short reason. Don't mark suggestions read.
 
 ## Finish
@@ -67,7 +67,15 @@ ask for a target human ID. When library consent is missing, explain the scope
 needed instead of using a different account or storing a second shadow list.
 
 ## State contract
-Use only the schema in `policy.py`; validate the outgoing payload at this
-boundary. Dates are ISO YYYY-MM-DD in the user's calendar. Priority is 0–3;
-duration in minutes is optional. Preserve other namespaces. The policy can be
-replaced without changing the database, permissions, stored URLs or documents.
+Check the whole outgoing payload against this list before each write. Use no
+other fields, and preserve other namespaces.
+
+* `status` is required: unread, read, revisit, archived or kept.
+* `priority` is a whole number from 0 to 3; treat a missing one as 0.
+* `minutes` is an optional estimate, a whole number from 1 to 1440.
+* `read_on`, `revisit_on` and `prompted_on` are ISO YYYY-MM-DD dates in the
+  user's calendar. Status revisit requires `revisit_on`.
+* `kept_id` is the note's resource ID, a lowercase UUID. Status kept requires it.
+* `pending_keep` is allowed only with status read. It holds exactly `request_id`,
+  a lowercase UUID, and `title`, 1 to 160 characters.
+* `note` is the user's own text, at most 2000 characters.

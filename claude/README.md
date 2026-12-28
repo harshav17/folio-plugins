@@ -21,7 +21,7 @@ A Gmail or Google Workspace account. Your library starts the first time you sign
 
 ## What it sends
 
-The plugin connects only to `https://folio.v17.in/mcp`. It sends what you ask Claude to save or change, such as titles, links, document text, categories and reading state, and reads back what is in your library. Folio keeps a saved link's title and address, not a copy of the page. The skill includes one small Python file of rules for valid entries and ranking, which Claude may run. It uses no network and reads no files.
+The plugin connects only to `https://folio.v17.in/mcp`. It sends what you ask Claude to save or change, such as titles, links, document text, categories and reading state, and reads back what is in your library. Folio keeps a saved link's title and address, not a copy of the page. The plugin contains no scripts or programs.
 
 Claude cannot share a document or open another person's library. You invite people yourself on the Folio website.
 
